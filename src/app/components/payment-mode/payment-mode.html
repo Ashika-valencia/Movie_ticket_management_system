@@ -1,0 +1,10 @@
+
+<div class="payment-methods">
+  <button *ngFor="let method of paymentMethods" 
+          [class.selected]="method === selectedMethod" 
+          (click)="selectMethod(method)">
+    {{method}}
+  </button>
+</div>
+
+<button (click)="payNow()">Pay Now</button>

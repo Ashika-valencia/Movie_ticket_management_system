@@ -1,0 +1,41 @@
+.nav-container {
+  display: flex;
+  justify-content: center; /* Moves the word to the center */
+  align-items: center;
+  width: 100%;
+  padding: 25px 0;
+  background: transparent; 
+}
+
+.logo-text {
+  font-family: 'Poppins', sans-serif; /* Clean, modern font */
+  font-size: 42px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 8px; /* High-end luxury spacing */
+  margin: 0;
+  
+  /* Gold/Yellow Gradient */
+  background: linear-gradient(to bottom, #FFD700, #FFA000);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  
+  /* Aesthetic Glow */
+  text-shadow: 0px 0px 20px rgba(255, 193, 7, 0.4);
+  
+  /* Stay-in-place Animation */
+  animation: breathe 4s ease-in-out infinite;
+}
+
+/* Breathing Animation: Subtle glow and scale without moving position */
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.2));
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+  }
+}

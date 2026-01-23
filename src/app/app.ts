@@ -1,12 +1,42 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
+  standalone: true,
   imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  template: `
+    <nav class="navbar">
+      🎬 Ticket Flicks
+      <button class="theme-btn" (click)="toggleTheme()">🌗</button>
+    </nav>
+
+    <router-outlet></router-outlet>
+  `,
+  styles: [`
+    .navbar {
+      background: #000;
+      color: #fff;
+      padding: 16px;
+      font-size: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .theme-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: white;
+    }
+  `]
 })
-export class App {
-  protected readonly title = signal('movie-ticket-app');
+export class AppComponent {
+
+  toggleTheme() {
+    document.body.classList.toggle('dark');
+  }
+
 }

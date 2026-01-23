@@ -1,0 +1,62 @@
+.detail-container {
+  background: #121212;
+  min-height: 100vh;
+  color: white;
+}
+
+.hero-banner {
+  height: 150vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.back-btn {
+  position: absolute;
+  top: 20px;
+  left: 10px;
+  background: rgba(0,0,0,0.5);
+  border: none;
+  color: white;
+  border-radius: 50%;
+  padding: 8px;
+  cursor: pointer;
+}
+
+
+.content-card {
+  background: #1c1c1e;
+  margin-top: -30px;
+  border-radius: 30px 30px 0 0;
+  padding: 30px;
+  position: relative;
+  min-height: 60vh;
+}
+
+h1 { margin: 0; font-size: 28px; }
+.genre-text { color: #8e8e93; margin: 10px 0; }
+
+.description h3 { margin-top: 30px; color: #ffc107; }
+.description p { color: #8e8e93; line-height: 1.6; }
+
+.meta-grid {
+  display: grid;
+  gap: 10px;
+  margin: 30px 0;
+  color: #ccc;
+}
+
+.book-btn {
+  width: 100%;
+  padding: 18px;
+  background: #ffc107;
+  border: none;
+  border-radius: 15px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+}

@@ -1,0 +1,62 @@
+<div class="dashboard">
+  <div class="search-section">
+    <div class="search-bar">
+      <mat-icon>search</mat-icon>
+      <input type="text" [(ngModel)]="searchQuery" placeholder="Search Movie, Artist Name">
+    </div>
+  </div>
+
+  <div class="categories">
+    <button *ngFor="let cat of categories" 
+            [class.active]="selectedCategory === cat"
+            (click)="selectedCategory = cat" 
+            class="category-btn">
+      {{cat}}
+    </button>
+  </div>
+
+ <div class="movie-grid">
+  <div class="movie-card" (click)="goToDetails(1)">
+    <div class="poster-wrapper">
+      <img src="https://i.pinimg.com/736x/2e/b7/6c/2eb76c5eb1b3cc72617d9f690070e9ee.jpg" alt="John Wick">
+      <span class="rating"><mat-icon>⭐</mat-icon> 4.8</span>
+    </div>
+    <div class="movie-info">
+      <h3>  John Wick: Chapter 4</h3>
+      <p>  Action, Thriller</p>
+    </div>
+  </div>
+
+  <div class="movie-card" (click)="goToDetails(2)">
+    <div class="poster-wrapper">
+      <img src="https://i.pinimg.com/1200x/51/e5/0e/51e50e4ccd3d26474944a9c624435ce6.jpg" alt="Black Adam">
+      <span class="rating"><mat-icon>⭐</mat-icon> 4.2</span>
+    </div>
+    <div class="movie-info">
+      <h3>  Black Adam</h3>
+      <p>  Action, Fantasy</p>
+    </div>
+  </div>
+
+  <div class="movie-card" (click)="goToDetails(3)">
+    <div class="poster-wrapper">
+      <img src="https://image.tmdb.org/t/p/original/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg" alt="Avatar">
+      <span class="rating"><mat-icon>⭐</mat-icon> 4.9</span>
+    </div>
+    <div class="movie-info">
+      <h3>  Avatar: Way of Water</h3>
+      <p>Sci-Fi, Adventure</p>
+    </div>
+  </div>
+
+  <div class="movie-card" (click)="goToDetails(3)">
+    <div class="poster-wrapper">
+      <img src="https://i.pinimg.com/736x/d0/44/8f/d0448f51e7411a9f1cfaff1cf7782ce7.jpg" alt="Avatar">
+      <span class="rating"><mat-icon>⭐</mat-icon> 4.7</span>
+    </div>
+    <div class="movie-info">
+      <h3>  Zootopia 2</h3>
+      <p>Animated, Comedy</p>
+    </div>
+  </div>
+</div>

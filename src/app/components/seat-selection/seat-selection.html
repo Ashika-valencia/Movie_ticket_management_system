@@ -1,0 +1,11 @@
+<div class="seats">
+  <button
+    *ngFor="let seat of seats"
+    class="seat"
+    [class.selected]="seat.selected"
+    [class.reserved]="seat.reserved"
+    (click)="toggleSeat(seat)"
+  >
+    {{ seat.label }}
+  </button>
+</div>
