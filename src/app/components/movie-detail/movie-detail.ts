@@ -31,7 +31,7 @@ export class MovieDetailsComponent implements OnInit {
   // Added this function to fix the 'bookTickets' error
   bookTickets() {
     if (this.movie) {
-      this.router.navigate(['/book-seats', this.movie.id]);
+      this.router.navigate(['/seat-selection']); // the route defined in app.routes.ts is seat-selection
     }
   }
 }

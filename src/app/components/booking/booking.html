@@ -1,4 +1,16 @@
 <div class="success-page" *ngIf="bookingData">
+  <!-- Navigation Buttons -->
+  <div class="nav-buttons">
+    <button class="nav-btn back-btn" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+      Back
+    </button>
+    <button class="nav-btn home-btn" (click)="goHome()">
+      <mat-icon>home</mat-icon>
+      Home
+    </button>
+  </div>
+
   <div class="message">
     <mat-icon class="check-icon">check_circle</mat-icon>
     <h1>Booking Successful!</h1>
@@ -26,7 +38,7 @@
         <div><span>Seats</span><p>{{ bookingData.seats.join(', ') }}</p></div>
         <div><span>Price</span><p>${{ bookingData.total }}</p></div>
       </div>
-      
+
       <div class="qr-code">
         <mat-icon>qr_code_2</mat-icon>
       </div>

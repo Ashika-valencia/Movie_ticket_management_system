@@ -1,42 +1,25 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { NavbarComponent } from './components/navbar/navbar';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, NavbarComponent],
   template: `
-    <nav class="navbar">
-      🎬 Ticket Flicks
-      <button class="theme-btn" (click)="toggleTheme()">🌗</button>
-    </nav>
-
+    <app-navbar></app-navbar>
     <router-outlet></router-outlet>
   `,
-  styles: [`
-    .navbar {
-      background: #000;
-      color: #fff;
-      padding: 16px;
-      font-size: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .theme-btn {
-      background: none;
-      border: none;
-      font-size: 22px;
-      cursor: pointer;
-      color: white;
-    }
-  `]
+  styles: []
 })
 export class AppComponent {
-
-  toggleTheme() {
-    document.body.classList.toggle('dark');
+  constructor() {
+    // Initialize theme from localStorage
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    if (savedTheme === 'light') {
+      document.body.classList.add('light-mode');
+    } else {
+      document.body.classList.remove('light-mode');
+    }
   }
-
 }

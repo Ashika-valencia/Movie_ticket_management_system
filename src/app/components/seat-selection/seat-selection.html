@@ -1,11 +1,64 @@
-<div class="seats">
-  <button
-    *ngFor="let seat of seats"
-    class="seat"
-    [class.selected]="seat.selected"
-    [class.reserved]="seat.reserved"
-    (click)="toggleSeat(seat)"
-  >
-    {{ seat.label }}
-  </button>
+<div class="selection-container">
+  <!-- Navigation Buttons -->
+  <div class="nav-buttons">
+    <button class="nav-btn back-btn" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+      Back
+    </button>
+    <button class="nav-btn home-btn" (click)="goHome()">
+      <mat-icon>home</mat-icon>
+      Home
+    </button>
+  </div>
+
+  <!-- Screen Area -->
+  <div class="screen-container">
+    <div class="screen"></div>
+  </div>
+
+  <!-- Seat Map -->
+  <div class="seat-grid">
+    <button
+      *ngFor="let seat of seats"
+      class="seat"
+      [class.selected]="selectedSeats.includes(seat.id)"
+      [class.occupied]="seat.status === 'occupied'"
+      (click)="toggleSeat(seat)"
+      [disabled]="seat.status === 'occupied'"
+      [attr.aria-label]="'Seat ' + seat.id"
+    >
+    </button>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-seat available"></div>
+      <span>Available</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-seat selected"></div>
+      <span>Selected</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-seat occupied"></div>
+      <span>Occupied</span>
+    </div>
+  </div>
+
+  <!-- Checkout Footer -->
+  <div class="footer">
+    <div class="total-price">
+      <span>Total Price</span>
+      <strong>{{ (selectedSeats.length * pricePerSeat) | currency:'USD' }}</strong>
+    </div>
+
+    <button
+      class="confirm-btn"
+      (click)="confirmBooking()"
+      [disabled]="selectedSeats.length === 0"
+    >
+      Proceed to Payment
+    </button>
+  </div>
 </div>

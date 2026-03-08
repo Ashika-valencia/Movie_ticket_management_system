@@ -1,10 +1,48 @@
+<div class="payment-container">
+  <!-- Navigation Buttons -->
+  <div class="nav-buttons">
+    <button class="nav-btn back-btn" (click)="goBack()">
+      <mat-icon>🔙</mat-icon>
+      Back
+    </button>
+    <button class="nav-btn home-btn" (click)="goHome()">
+      <mat-icon>🏠</mat-icon>
+      Home
+    </button>
+  </div>
 
-<div class="payment-methods">
-  <button *ngFor="let method of paymentMethods" 
-          [class.selected]="method === selectedMethod" 
-          (click)="selectMethod(method)">
-    {{method}}
-  </button>
+  <div class="payment-card">
+    <h2>Choose Payment Method</h2>
+
+    <div class="payment-methods">
+      <button *ngFor="let method of paymentMethods"
+              class="payment-method"
+              [class.selected]="method === selectedMethod"
+              (click)="selectMethod(method)">
+        <mat-icon *ngIf="method === 'Credit Card'">🟡</mat-icon>
+        <mat-icon *ngIf="method === 'UPI'">🟡</mat-icon>
+        <mat-icon *ngIf="method === 'Net Banking'">🟡</mat-icon>
+        <mat-icon *ngIf="method === 'PayPal'">🟡</mat-icon>
+        <mat-icon *ngIf="method === 'Debit Card'">🟡</mat-icon>
+        {{method}}
+      </button>
+    </div>
+
+    <div class="payment-summary">
+      <div class="summary-item">
+        <span>Selected Seats:</span>
+        <strong>3</strong> <!-- This would be dynamic in a real app -->
+      </div>
+      <div class="summary-item">
+        <span>Total Amount:</span>
+        <strong>$45.00</strong> <!-- This would be dynamic in a real app -->
+      </div>
+    </div>
+
+    <button class="pay-btn"
+            (click)="payNow()"
+            [disabled]="!selectedMethod">
+      Pay Now 
+    </button>
+  </div>
 </div>
-
-<button (click)="payNow()">Pay Now</button>

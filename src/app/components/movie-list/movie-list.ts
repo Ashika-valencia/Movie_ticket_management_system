@@ -34,4 +34,14 @@ export class MovieListComponent implements OnInit {
   goToDetails(id: number) {
     this.router.navigate(['/movie', id]);
   }
+
+  /**
+   * Handler used when a poster fails to load.  Default placeholder
+   * is located under `src/assets/images/placeholder.png` (you can
+   * drop any image there).
+   */
+  onImageError(event: Event) {
+    const img = event.target as HTMLImageElement;
+    img.src = 'assets/images/placeholder.png';
+  }
 }
