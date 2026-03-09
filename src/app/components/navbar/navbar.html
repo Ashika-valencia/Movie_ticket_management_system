@@ -3,11 +3,21 @@
     <div class="logo">
       <h1 class="logo-text"><span>TICKET</span>FLICKS</h1>
     </div>
-    
+
     <div class="nav-actions">
-       <button class="theme-toggle-btn" (click)="toggleMode()">
-         {{ isDarkMode ? '🌞' : '🌛' }}
-       </button>
+      <button *ngIf="!authService.isLoggedIn()" class="nav-btn auth-btn" (click)="goToAuth()">
+        login
+  
+      </button>
+
+      <button *ngIf="authService.isLoggedIn()" class="nav-btn logout-btn" (click)="logout()">
+        logout
+        
+      </button>
+
+      <button class="theme-toggle-btn" (click)="toggleMode()">
+        {{ isDarkMode ? '🌞' : '🌛' }}
+      </button>
     </div>
   </div>
 </nav>

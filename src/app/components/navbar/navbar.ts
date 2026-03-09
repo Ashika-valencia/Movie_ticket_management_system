@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
+import { Router } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-navbar',
@@ -11,6 +13,11 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class NavbarComponent implements OnInit {
   isDarkMode: boolean = true;
+
+  constructor(
+    private router: Router,
+    public authService: AuthService
+  ) {}
 
   ngOnInit() {
     // Load theme preference from localStorage
@@ -32,5 +39,14 @@ export class NavbarComponent implements OnInit {
     } else {
       document.body.classList.add('light-mode');
     }
+  }
+
+  goToAuth() {
+    this.router.navigate(['/auth']);
+  }
+
+  logout() {
+    this.authService.logout();
+    this.router.navigate(['/']);
   }
 }

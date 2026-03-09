@@ -47,7 +47,7 @@ export class MovieService {
       title: 'Zootopia 2',
       genre: 'Cartoon, Comedy',
       rating: 4.7,
-      image: 'https://cdn.district.in/movies-assets/images/cinema/Zootopia-2--Gallery-754776c0-361b-11f0-b426-a50671acfc24.jpg',
+      image: 'https://i.pinimg.com/736x/36/7f/e7/367fe74f94ad43ae2de199014e1f4427.jpg',
       description: 'In a city of anthropomorphic animals, a rookie bunny cop and a cynical con artist fox must work together to uncover a conspiracy.',
       cast: ['Ginnifer Goodwin', 'Jason Bateman'],
       director: 'Byron Howard, Rich Moore',

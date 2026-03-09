@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule, Location } from '@angular/common'; // ADDED Location
 import { ActivatedRoute, Router } from '@angular/router';
 import { MovieService } from '../../services/movie';
+import { AuthService } from '../../services/auth.service';
 import { Movie } from '../../models/movie';
 import { MatIconModule } from '@angular/material/icon';
 
@@ -19,8 +20,9 @@ export class MovieDetailsComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private movieService: MovieService,
-    public location: Location, 
-    private router: Router
+    public location: Location,
+    private router: Router,
+    private authService: AuthService
   ) {}
 
   ngOnInit() {
@@ -30,6 +32,10 @@ export class MovieDetailsComponent implements OnInit {
 
   // Added this function to fix the 'bookTickets' error
   bookTickets() {
+    if (!this.authService.isLoggedIn()) {
+      this.router.navigate(['/auth']);
+      return;
+    }
     if (this.movie) {
       this.router.navigate(['/seat-selection']); // the route defined in app.routes.ts is seat-selection
     }

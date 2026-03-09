@@ -1,0 +1,148 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <mat-icon class="logo-icon">movie</mat-icon>
+      <h1 [hidden]="isLogin">Join MovieBook</h1>
+      <h1 [hidden]="!isLogin">Welcome Back</h1>
+      <p [hidden]="isLogin">Create your account to start booking tickets</p>
+      <p [hidden]="!isLogin">Sign in to your account</p>
+    </div>
+
+    <!-- Login Form -->
+    <form [hidden]="!isLogin" (ngSubmit)="handleLogin()" class="auth-form">
+      <div class="form-group">
+        <label for="login-email">
+          
+          Email Address
+        </label>
+        <input
+          id="login-email"
+          type="email"
+          [(ngModel)]="loginForm.email"
+          name="loginEmail"
+          placeholder="Enter your email address"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="login-password">
+          
+          Password
+        </label>
+        <input
+          id="login-password"
+          type="password"
+          [(ngModel)]="loginForm.password"
+          name="loginPassword"
+          placeholder="Enter your password"
+          required
+        >
+      </div>
+
+      <button type="submit" class="auth-btn primary">
+       
+        Sign In to MovieBook
+      </button>
+    </form>
+
+    <!-- Register Form -->
+    <form [hidden]="isLogin" (ngSubmit)="handleRegister()" class="auth-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">
+           
+            Full Name
+          </label>
+          <input
+            id="name"
+            type="text"
+            [(ngModel)]="registerForm.name"
+            name="name"
+            placeholder="Enter your full name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="email">
+            
+            Email Address
+          </label>
+          <input
+            id="email"
+            type="email"
+            [(ngModel)]="registerForm.email"
+            name="email"
+            placeholder="Enter your email address"
+            required
+          >
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="phone">
+           
+            Mobile Number
+          </label>
+          <input
+            id="phone"
+            type="tel"
+            [(ngModel)]="registerForm.phone"
+            name="phone"
+            placeholder="Enter your mobile number"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="location">
+            
+            Location
+          </label>
+          <input
+            id="location"
+            type="text"
+            [(ngModel)]="registerForm.location"
+            name="location"
+            placeholder="Enter your city/location"
+            required
+          >
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">
+          
+          Password
+        </label>
+        <input
+          id="password"
+          type="password"
+          [(ngModel)]="registerForm.password"
+          name="password"
+          placeholder="Create a secure password"
+          required
+        >
+      </div>
+
+      <button type="submit" class="auth-btn primary">
+       
+        Create MovieBook Account
+      </button>
+    </form>
+
+    <!-- Toggle Form -->
+    <div class="toggle-auth">
+      <p [hidden]="!isLogin">
+        New to MovieBook?
+        <button type="button" (click)="toggleForm()" class="toggle-btn">Create Account</button>
+      </p>
+      <p [hidden]="isLogin">
+        Already have an account?
+        <button type="button" (click)="toggleForm()" class="toggle-btn">Sign In</button>
+      </p>
+    </div>
+  </div>
+</div>
