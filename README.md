@@ -1,59 +1,54 @@
-# MovieTicketApp
+# TicketFlicks: Movie Ticket Booking App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.1.
+A movie ticket booking web app built with **Angular** and **Angular Material**. Users can browse movies, filter by category, view details, pick seats, choose a payment method and see a booking summary.
 
-## Development server
+🔗 **Live demo:** https://ashika-valencia.github.io/Movie_ticket_management_system/
 
-To start a local development server, run:
+> This is a front-end project. Movie data is defined in the app, and sign-up, login and payment are simulated in the browser; no real payments are processed.
 
-```bash
-ng serve
+## Features
+
+- **Movie catalogue** with category filters (Action, Comedy, Cartoon) and search
+- **Movie details**: rating, genre, cast, director, release date and duration
+- **Seat selection** with live price calculation
+- **Payment step**: choose a payment method (simulated)
+- **Booking summary** after checkout
+- **Sign up / log in**, with each user's bookings saved to their profile
+- Light/dark theme toggle
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Framework | Angular (standalone components, Angular Router) |
+| UI | Angular Material, CSS |
+| Language | TypeScript, RxJS |
+| Hosting | GitHub Pages |
+
+## Project structure
+
+```
+src/app/
+├── components/
+│   ├── movie-list/       # Catalogue with category filters
+│   ├── movie-detail/     # Movie information page
+│   ├── seat-selection/   # Seat map and pricing
+│   ├── payment-mode/     # Payment method selection
+│   ├── booking/          # Booking summary
+│   ├── auth/             # Sign up and log in
+│   └── navbar/
+├── services/             # MovieService, AuthService
+├── models/               # Movie model
+└── app.routes.ts         # Routes
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Run locally
 
 ```bash
-ng generate component component-name
+git clone https://github.com/Ashika-valencia/Movie_ticket_management_system.git
+cd Movie_ticket_management_system
+npm install
+npx ng serve
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Then open http://localhost:4200.
