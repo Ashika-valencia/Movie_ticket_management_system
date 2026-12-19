@@ -13,7 +13,7 @@ A movie ticket booking web app built with **Angular** and **Angular Material**. 
 - **Seat selection** with live price calculation
 - **Payment step**: choose a payment method (simulated)
 - **Booking summary** after checkout
-- **Sign up / log in**, with each user's bookings saved to their profile
+- **Sign up / log in** (accounts are stored in the browser)
 - Light/dark theme toggle
 
 ## Tech stack
